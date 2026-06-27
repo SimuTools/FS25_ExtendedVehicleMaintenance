@@ -109,6 +109,7 @@ function EVMServiceDialog.show(vehicle)
     dlg.serviceMode = 1
     dlg.lastModeState = nil
     dlg.entries = {}
+    dlg._evmConfirmPressed = false
 
     evmDbg("show called rawVehicle=%s targetVehicle=%s", tostring(vehicle), evmGetVehicleName(dlg.targetVehicle))
 
@@ -216,6 +217,7 @@ function EVMServiceDialog:onCreate()
 end
 
 function EVMServiceDialog:onOpen()
+    self._evmConfirmPressed = false
     EVMServiceDialog:superClass().onOpen(self)
     evmDbg("EVMServiceDialog:onOpen() target=%s entries=%s", evmGetVehicleName(self.targetVehicle), tostring(#self.entries))
 
@@ -409,6 +411,11 @@ function EVMServiceDialog:updatePreview()
 end
 
 function EVMServiceDialog:onClickOk()
+    if self._evmConfirmPressed == true then
+        return
+    end
+    self._evmConfirmPressed = true
+
     local entry = self:getSelectedEntry()
 
     evmDbg("onClickOk START serviceMode=%s entry=%s vehicle=%s", tostring(self.serviceMode), tostring(entry), entry ~= nil and evmGetVehicleName(entry.vehicle) or "nil")

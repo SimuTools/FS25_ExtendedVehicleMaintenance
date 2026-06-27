@@ -32,9 +32,9 @@ else
 end
 
 ExtendedVehicleMaintenance = {}
-ExtendedVehicleMaintenance.EVM_PATCH_TAG = "v15_unlock_no_stale_locks"
+ExtendedVehicleMaintenance.EVM_PATCH_TAG = "v15"
 ExtendedVehicleMaintenance.MOD_NAME = g_currentModName or "FS25_ExtendedVehicleMaintenance"
-ExtendedVehicleMaintenance.EVM_PATCH_MARKER = "v21_haendler_repair_button_extra_hooks"
+ExtendedVehicleMaintenance.EVM_PATCH_MARKER = "v21_haendler_repair"
 ExtendedVehicleMaintenance.MOD_DIR = evmModDir or g_currentModDirectory or ""
 ExtendedVehicleMaintenance.SPEC_NAME = "extendedVehicleMaintenance"
 ExtendedVehicleMaintenance.SPEC_TABLE_NAME = "spec_extendedVehicleMaintenance"
@@ -1653,52 +1653,52 @@ evmGetServiceRemainingMs = function(activeSpec, vehicle)
 
     local rootVehicle = evmNormalizeVehicle(vehicle)
     local remaining = math.max(0, tonumber(activeSpec.serviceRemainingGameMs or 0) or 0)
-
+    local nowAbsHours = ExtendedVehicleMaintenance.getCurrentAbsHours()
     local runtime = ExtendedVehicleMaintenance.spec_serviceRuntime
 
     if runtime ~= nil and runtime.pendingLockData ~= nil and (rootVehicle == nil or evmIsRuntimeServiceVehicle(rootVehicle, runtime)) then
-        if runtime.pendingLockData.serviceEndRealMs ~= nil and (g_time or 0) > 0 then
-            local realRemaining = evmRealMsToGameMs(math.max(0, (runtime.pendingLockData.serviceEndRealMs - (g_time or 0))))
-            remaining = remaining > 0 and math.min(remaining, realRemaining) or realRemaining
-        elseif runtime.pendingLockData._lastRealTickMs ~= nil and (g_time or 0) > runtime.pendingLockData._lastRealTickMs then
-            remaining = math.max(0, remaining - ((g_time or 0) - runtime.pendingLockData._lastRealTickMs))
+        local pendingEndAbsHours = tonumber(runtime.pendingLockData.serviceEndAbsHours or 0) or 0
+        if pendingEndAbsHours > nowAbsHours then
+            remaining = math.max(0, (pendingEndAbsHours - nowAbsHours) * 3600000)
+        elseif runtime.pendingLockData.serviceEndRealMs ~= nil and (g_time or 0) > 0 then
+            remaining = evmRealMsToGameMs(math.max(0, runtime.pendingLockData.serviceEndRealMs - (g_time or 0)))
         end
-        runtime.pendingLockData._lastRealTickMs = g_time or runtime.pendingLockData._lastRealTickMs or 0
-    end
-
-    local endAbsHours = tonumber(activeSpec.serviceEndAbsHours or 0) or 0
-    if endAbsHours > 0 then
-        local absRemaining = math.max(0, (endAbsHours - ExtendedVehicleMaintenance.getCurrentAbsHours()) * 3600000)
-        remaining = remaining > 0 and math.min(remaining, absRemaining) or absRemaining
-    end
-
-    local gameNow = ExtendedVehicleMaintenance.getCurrentGameTimeMs()
-    local missionNow, timeScale = evmGetScaledMissionTimeMs()
-    local realNow = g_time or 0
-
-    if activeSpec._evmCountdownGameTimeMs == nil then
-        activeSpec._evmCountdownGameTimeMs = gameNow
-        activeSpec._evmCountdownMissionTimeMs = missionNow
-        activeSpec._evmCountdownRealTimeMs = realNow
     else
-        local delta = math.max(0, gameNow - (activeSpec._evmCountdownGameTimeMs or gameNow))
-        if delta <= 0 then
-            delta = math.max(0, missionNow - (activeSpec._evmCountdownMissionTimeMs or missionNow)) * timeScale
+        local endAbsHours = tonumber(activeSpec.serviceEndAbsHours or 0) or 0
+        if endAbsHours > nowAbsHours then
+            remaining = math.max(0, (endAbsHours - nowAbsHours) * 3600000)
+        elseif endAbsHours > 0 then
+            remaining = 0
+        else
+            local gameNow = ExtendedVehicleMaintenance.getCurrentGameTimeMs()
+            local missionNow, timeScale = evmGetScaledMissionTimeMs()
+            local realNow = g_time or 0
+
+            if activeSpec._evmCountdownGameTimeMs == nil then
+                activeSpec._evmCountdownGameTimeMs = gameNow
+                activeSpec._evmCountdownMissionTimeMs = missionNow
+                activeSpec._evmCountdownRealTimeMs = realNow
+            else
+                local delta = math.max(0, gameNow - (activeSpec._evmCountdownGameTimeMs or gameNow))
+                if delta <= 0 then
+                    delta = math.max(0, missionNow - (activeSpec._evmCountdownMissionTimeMs or missionNow)) * timeScale
+                end
+                if delta <= 0 and realNow > 0 then
+                    delta = evmRealMsToGameMs(math.max(0, realNow - (activeSpec._evmCountdownRealTimeMs or realNow)))
+                end
+                if delta > 0 and remaining > 0 then
+                    remaining = math.max(0, remaining - delta)
+                end
+                activeSpec._evmCountdownGameTimeMs = gameNow
+                activeSpec._evmCountdownMissionTimeMs = missionNow
+                activeSpec._evmCountdownRealTimeMs = realNow
+            end
         end
-        if delta <= 0 and realNow > 0 then
-            delta = evmRealMsToGameMs(math.max(0, realNow - (activeSpec._evmCountdownRealTimeMs or realNow)))
-        end
-        if delta > 0 and remaining > 0 then
-            remaining = math.max(0, remaining - delta)
-        end
-        activeSpec._evmCountdownGameTimeMs = gameNow
-        activeSpec._evmCountdownMissionTimeMs = missionNow
-        activeSpec._evmCountdownRealTimeMs = realNow
     end
 
     activeSpec.serviceRemainingGameMs = remaining
     if remaining > 0 then
-        activeSpec.serviceEndAbsHours = ExtendedVehicleMaintenance.getCurrentAbsHours() + (remaining / 3600000)
+        activeSpec.serviceEndAbsHours = nowAbsHours + (remaining / 3600000)
     else
         activeSpec.serviceEndAbsHours = 0
     end
@@ -3923,6 +3923,7 @@ function ExtendedVehicleMaintenance.applyBatteryCharging(vehicle)
 
     local spec = evmGetVehicleSpec(vehicle)
     if spec == nil then return end
+    if spec._batteryChargingUntil ~= nil and (g_time or 0) < spec._batteryChargingUntil then return end
 
     local cost = ExtendedVehicleMaintenance.BATTERY_CHARGE_COST
     local durationMs = ExtendedVehicleMaintenance.BATTERY_CHARGE_DURATION_MIN * 60 * 1000
@@ -4422,6 +4423,31 @@ function ExtendedVehicleMaintenance:tryStartService(rootVehicle, targets, mode, 
     rootVehicle = rootVehicle.rootVehicle or rootVehicle
     local serviceMode = mode or self.SERVICE_MODE_WORKSHOP
 
+    if g_server == nil then
+        evmPrint("[EVM] tryStartService blocked: server authority missing")
+        return false
+    end
+
+    local now = g_time or 0
+    if rootVehicle._evmServiceStartGuardUntil ~= nil and now < rootVehicle._evmServiceStartGuardUntil then
+        evmPrint(string.format("[EVM] tryStartService blocked duplicate vehicle=%s", evmGetVehicleLabel(rootVehicle)))
+        return false
+    end
+
+    local alreadySpec = evmGetVehicleSpec(rootVehicle)
+    if alreadySpec ~= nil and alreadySpec.isServiceActive == true then
+        evmPrint(string.format("[EVM] tryStartService blocked: service already active vehicle=%s", evmGetVehicleLabel(rootVehicle)))
+        return false
+    end
+
+    local activeSpecCheck = evmGetActiveServiceSpec(rootVehicle)
+    if activeSpecCheck ~= nil then
+        evmPrint(string.format("[EVM] tryStartService blocked: active service lock found vehicle=%s", evmGetVehicleLabel(rootVehicle)))
+        return false
+    end
+
+    rootVehicle._evmServiceStartGuardUntil = now + 2500
+
     local cleanTargets = {}
     if type(targets) == "table" then
         for i = 1, #targets do
@@ -4437,6 +4463,15 @@ function ExtendedVehicleMaintenance:tryStartService(rootVehicle, targets, mode, 
     if #cleanTargets == 0 then
         table.insert(cleanTargets, rootVehicle)
         evmPrint(string.format("[EVM] tryStartService fallback: inserted rootVehicle as target (%s)", evmGetVehicleLabel(rootVehicle)))
+    end
+
+    for i = 1, #cleanTargets do
+        local targetSpec = evmGetVehicleSpec(cleanTargets[i])
+        if targetSpec ~= nil and targetSpec.isServiceActive == true then
+            evmPrint(string.format("[EVM] tryStartService blocked: target already active vehicle=%s", evmGetVehicleLabel(cleanTargets[i])))
+            rootVehicle._evmServiceStartGuardUntil = nil
+            return false
+        end
     end
 
     local oldRootNode = rootVehicle.rootNode
@@ -4472,6 +4507,7 @@ function ExtendedVehicleMaintenance:tryStartService(rootVehicle, targets, mode, 
         local okReset, resultReset = pcall(ExtendedVehicleMaintenance.resetVehicleToWorkshop, rootVehicle)
         if not okReset then
             evmPrint(string.format("[EVM] tryStartService workshop mode reset FAILED vehicle=%s err=%s", evmGetVehicleLabel(rootVehicle), tostring(resultReset)))
+            rootVehicle._evmServiceStartGuardUntil = nil
             return false
         end
 
@@ -4483,6 +4519,7 @@ function ExtendedVehicleMaintenance:tryStartService(rootVehicle, targets, mode, 
     activeVehicle = activeVehicle.rootVehicle or activeVehicle
     if activeVehicle == nil or not isVehicleObject(activeVehicle) then
         evmPrint("[EVM] tryStartService abort: activeVehicle invalid")
+        rootVehicle._evmServiceStartGuardUntil = nil
         return false
     end
 
@@ -4507,10 +4544,17 @@ function ExtendedVehicleMaintenance:tryStartService(rootVehicle, targets, mode, 
 
     local farmId = evmGetOwnerFarmIdSafe(activeVehicle)
     local cost = tonumber(totalCost) or 0
+    local costKey = tostring(activeVehicle.rootNode or rootVehicle.rootNode or "") .. ":" .. tostring(serviceMode) .. ":" .. tostring(math.floor(cost + 0.5)) .. ":" .. tostring(math.floor((totalDurationMs or 0) + 0.5))
+    ExtendedVehicleMaintenance._paidServiceStartKeys = ExtendedVehicleMaintenance._paidServiceStartKeys or {}
     if cost > 0 and g_currentMission ~= nil and g_currentMission.addMoney ~= nil then
-        local moneyType = MoneyType ~= nil and (MoneyType.VEHICLE_REPAIR or MoneyType.REPAIR_VEHICLE or 10) or 10
-        pcall(g_currentMission.addMoney, g_currentMission, -cost, farmId, moneyType, true, true)
-        evmPrint(string.format("[EVM] deducted cost=%.0f farmId=%s", cost, tostring(farmId)))
+        if ExtendedVehicleMaintenance._paidServiceStartKeys[costKey] ~= true then
+            ExtendedVehicleMaintenance._paidServiceStartKeys[costKey] = true
+            local moneyType = MoneyType ~= nil and (MoneyType.VEHICLE_REPAIR or MoneyType.REPAIR_VEHICLE or 10) or 10
+            pcall(g_currentMission.addMoney, g_currentMission, -cost, farmId, moneyType, true, true)
+            evmPrint(string.format("[EVM] deducted cost=%.0f farmId=%s", cost, tostring(farmId)))
+        else
+            evmPrint(string.format("[EVM] skipped duplicate cost deduction key=%s", tostring(costKey)))
+        end
     end
 
     runtime.active = true
@@ -4521,6 +4565,9 @@ function ExtendedVehicleMaintenance:tryStartService(rootVehicle, targets, mode, 
     runtime.totalDurationMs = totalDurationMs or 0
     runtime.startTime = g_time or 0
     runtime.endTime = (g_time or 0) + (totalDurationMs or 0)
+    runtime.costKey = costKey
+    activeVehicle._evmCurrentServiceCostKey = costKey
+    rootVehicle._evmCurrentServiceCostKey = costKey
     runtime._serviceWatchers = runtime._serviceWatchers or {}
 
     local function applyStateToTargets()
@@ -4705,6 +4752,12 @@ function ExtendedVehicleMaintenance.finishService(vehicle)
 
     evmDbg("finishService START vehicle=%s", tostring(evmGetVehicleName(rootVehicle)))
 
+    if ExtendedVehicleMaintenance._paidServiceStartKeys ~= nil and rootVehicle._evmCurrentServiceCostKey ~= nil then
+        ExtendedVehicleMaintenance._paidServiceStartKeys[rootVehicle._evmCurrentServiceCostKey] = nil
+        rootVehicle._evmCurrentServiceCostKey = nil
+    end
+    rootVehicle._evmServiceStartGuardUntil = nil
+
     local remainingHours, remainingDays = ExtendedVehicleMaintenance.getRemainingMaintenance(rootVehicle)
 
     spec.hoursPool = evmClamp(remainingHours + (spec.serviceHoursToAdd or 0), 0, ExtendedVehicleMaintenance.MAX_HOURS)
@@ -4747,6 +4800,7 @@ function ExtendedVehicleMaintenance.finishService(vehicle)
     for _, repairVehicle in ipairs(repairTargets) do
         repairVehicle = repairVehicle ~= nil and (repairVehicle.rootVehicle or repairVehicle) or nil
         if repairVehicle ~= nil then
+            ExtendedVehicleMaintenance.restoreVehicleAfterServiceUnlock(repairVehicle)
             ExtendedVehicleMaintenance.clearFailure(repairVehicle)
             if ExtendedVehicleMaintenance.broadcastFailureState ~= nil then
                 ExtendedVehicleMaintenance.broadcastFailureState(repairVehicle)
@@ -6927,6 +6981,7 @@ end
 function ExtendedVehicleMaintenance.consoleCommandClearService(...)
     local adminErr = evmAdminGuard("evmClearService")
     if adminErr ~= nil then return adminErr end
+    if g_server == nil then return "EVM: Dieser Befehl muss auf dem Server/Host ausgefuehrt werden, sonst kommt der Service vom Server wieder zurueck." end
     local vehicle = evmFindConsoleFailureVehicle()
     if vehicle == nil then
         return "EVM: Kein Fahrzeug gefunden"
@@ -6942,6 +6997,11 @@ function ExtendedVehicleMaintenance.consoleCommandClearService(...)
         spec.serviceDaysToAdd = 0
         spec.serviceMode = 0
         spec.physicsFrozen = false
+    end
+    root._evmServiceStartGuardUntil = nil
+    if ExtendedVehicleMaintenance._paidServiceStartKeys ~= nil and root._evmCurrentServiceCostKey ~= nil then
+        ExtendedVehicleMaintenance._paidServiceStartKeys[root._evmCurrentServiceCostKey] = nil
+        root._evmCurrentServiceCostKey = nil
     end
 
     ExtendedVehicleMaintenance.evmClearPersist(root)
@@ -6967,6 +7027,7 @@ end
 function ExtendedVehicleMaintenance.consoleCommandClearAllService(...)
     local adminErr = evmAdminGuard("evmClearAllService")
     if adminErr ~= nil then return adminErr end
+    if g_server == nil then return "EVM: Dieser Befehl muss auf dem Server/Host ausgefuehrt werden, sonst kommt der Service vom Server wieder zurueck." end
     local count = 0
     for _, vehicle in ipairs(evmCollectMissionVehicles()) do
         local root = vehicle.rootVehicle or vehicle
@@ -6984,6 +7045,12 @@ function ExtendedVehicleMaintenance.consoleCommandClearAllService(...)
         else
             hadService = root._evmHardLockActive == true
         end
+        root._evmServiceStartGuardUntil = nil
+        if ExtendedVehicleMaintenance._paidServiceStartKeys ~= nil and root._evmCurrentServiceCostKey ~= nil then
+            ExtendedVehicleMaintenance._paidServiceStartKeys[root._evmCurrentServiceCostKey] = nil
+            root._evmCurrentServiceCostKey = nil
+        end
+        ExtendedVehicleMaintenance.evmClearPersist(root)
         ExtendedVehicleMaintenance.restoreVehicleAfterServiceUnlock(root)
         if hadService then count = count + 1 end
         if g_server ~= nil then
