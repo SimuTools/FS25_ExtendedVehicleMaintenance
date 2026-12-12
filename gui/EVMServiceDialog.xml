@@ -25,7 +25,7 @@
                     <Text profile="fs25_previewLabel_evm_row4" text="$l10n_ui_evm_duration"/>
                     <Text profile="fs25_previewValue_evm_row4" id="durationValueText" text="-"/>
 
-                    <Text profile="fs25_previewLabel_evm_row5" text="Option"/>
+                    <Text profile="fs25_previewLabel_evm_row5" text="$l10n_ui_evm_option"/>
                     <Text profile="fs25_previewValue_evm_row5" id="optionValueText" text="-"/>
                 </Bitmap>
 

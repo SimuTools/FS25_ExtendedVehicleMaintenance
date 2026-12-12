@@ -1,37 +1,63 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<modDesc descVersion="108">
+<modDesc descVersion="116">
     <author>SimuTools</author>
-    <version>1.0.0.2</version>
+    <version>1.0.0.3</version>
 
     <title>
         <en>Extended Vehicle Maintenance</en>
         <de>Erweiterte Fahrzeugwartung</de>
     </title>
 
-<description>
-    <en><![CDATA[
-Extended Vehicle Maintenance adds a realistic maintenance and repair system to Farming Simulator 25.
+    <description>
+        <en><![CDATA[Extended Vehicle Maintenance adds a realistic maintenance and repair system to Farming Simulator 25.
 
-Drivable machines require regular maintenance based on their operating hours. To open the maintenance menu, stand next to the machine you want to service and press CTRL + M. Maintenance and repairs can then be started through the custom service menu.
-While a machine is in service, it cannot be used, started or driven. Different service options are available: sending a machine to the workshop takes longer, calling a technician is the most expensive option, and self-repair is the cheapest option but takes the longest to complete.
-The mod also includes realistic malfunctions such as engine problems, flat tires, RPM/emergency-mode failures and battery-related faults. Overdue machines can become unreliable and may fail during operation.
-In addition, Extended Vehicle Maintenance includes a collision damage system. Strong impacts can damage vehicles depending on the collision speed, making careful driving and realistic vehicle handling more important.
-The default instant repair workflow is replaced by a more immersive service system for realistic multiplayer and long-term gameplay.
+- Machines need a service based on their operating hours
+- Stand next to a machine and press CTRL + M to open the service menu
+- Three service options: workshop, technician (fastest, most expensive) or self repair (cheapest, takes longest)
+- While a machine is in service it cannot be entered, started or turned on
+- Overdue or damaged machines can break down: engine stalls, flat tire, limp mode, hydraulic leak or brake fault
+- Minor faults can be fixed on the spot (CTRL + R) or you continue in limp mode (CTRL + L)
+- Battery simulation: lights drain the battery, the engine charges it, a dead battery can be charged on foot (CTRL + B)
+- Collisions damage the vehicle depending on the impact speed
+- Small HUD in the vehicle with battery, service and engine status, movable with CTRL + SHIFT + M
+- The instant repair at the dealer is replaced by the service system
+- Settings in modSettings/FS25_ExtendedVehicleMaintenance/evm_config.xml
+- Multiplayer supported
 
-If you have any feedback or encounter any errors, please feel free to contact us here:
-https://github.com/SimuTools/FS25_ExtendedVehicleMaintenance]]></en>
-    <de><![CDATA[
-Extended Vehicle Maintenance fügt dem Landwirtschafts-Simulator 25 ein realistisches Wartungs- und Reparatursystem hinzu.
+Feedback and bug reports:
+https://github.com/SimuTools/FS25_ExtendedVehicleMaintenance
 
-Fahrbare Maschinen benötigen regelmäßige Wartung auf Basis ihrer Betriebsstunden. Um das Wartungsmenü zu öffnen, musst du neben der Maschine stehen, die du warten möchtest, und STRG + M drücken. Wartungen und Reparaturen können anschließend über das eigene Servicemenü gestartet werden.
-Während sich eine Maschine im Service befindet, kann sie nicht benutzt, gestartet oder gefahren werden. Es stehen verschiedene Service-Optionen zur Verfügung: Das Einschicken zur Werkstatt dauert länger, der Techniker vor Ort ist die teuerste Variante, und die Selbstreparatur ist am günstigsten, dauert dafür aber am längsten.
-Zusätzlich enthält die Mod realistische Defekte wie Motorprobleme, platte Reifen, Notlauf-/Drehzahlprobleme und batteriebezogene Störungen. Überfällige Maschinen können unzuverlässig werden und während der Arbeit ausfallen.
-Außerdem enthält Extended Vehicle Maintenance ein Kollisionsschadenssystem. Stärkere Zusammenstöße können Fahrzeuge abhängig von der Aufprallgeschwindigkeit beschädigen, wodurch vorsichtiges Fahren und realistischer Umgang mit Maschinen wichtiger werden.
-Das normale Sofort-Reparatursystem wird durch ein immersiveres Wartungssystem für realistisches Multiplayer- und Langzeitspiel ersetzt.
+Changelog 1.0.0.3:
+- Completely reworked for stability
+- New vehicles no longer start with an overdue service
+- Service data is saved correctly in the savegame
+- Fixed broken player state when a vehicle was locked
+- Service intervals of the difficulty presets work again]]></en>
+        <de><![CDATA[Erweiterte Fahrzeugwartung fügt dem Landwirtschafts-Simulator 25 ein realistisches Wartungs- und Reparatursystem hinzu.
 
-Bei Feedback oder Fehlern, melde dich gerne hier:
-https://github.com/SimuTools/FS25_ExtendedVehicleMaintenance]]></de>
-</description>
+- Maschinen brauchen abhängig von ihren Betriebsstunden einen Service
+- Neben eine Maschine stellen und STRG + M drücken, um das Servicemenü zu öffnen
+- Drei Service-Optionen: Werkstatt, Techniker (am schnellsten, am teuersten) oder Selbstreparatur (am günstigsten, dauert am längsten)
+- Während des Service kann die Maschine nicht betreten, gestartet oder eingeschaltet werden
+- Überfällige oder beschädigte Maschinen können ausfallen: Motoraussetzer, Reifenpanne, Notlauf, Hydraulikleck oder Bremsdefekt
+- Leichte Defekte können vor Ort behoben werden (STRG + R) oder du fährst im Notlauf weiter (STRG + L)
+- Batteriesimulation: Licht entlädt die Batterie, der Motor lädt sie, eine leere Batterie kann zu Fuß geladen werden (STRG + B)
+- Kollisionen beschädigen das Fahrzeug abhängig von der Aufprallgeschwindigkeit
+- Kleines HUD im Fahrzeug mit Batterie-, Service- und Motorstatus, verschiebbar mit STRG + SHIFT + M
+- Die Sofortreparatur beim Händler wird durch das Servicesystem ersetzt
+- Einstellungen in modSettings/FS25_ExtendedVehicleMaintenance/evm_config.xml
+- Multiplayer wird unterstützt
+
+Feedback und Fehlermeldungen:
+https://github.com/SimuTools/FS25_ExtendedVehicleMaintenance
+
+Changelog 1.0.0.3:
+- Komplett überarbeitet für mehr Stabilität
+- Neue Fahrzeuge starten nicht mehr mit überfälligem Service
+- Servicedaten werden korrekt im Spielstand gespeichert
+- Fehlerhafter Spielerzustand bei gesperrten Fahrzeugen behoben
+- Wartungsintervalle der Schwierigkeitsstufen funktionieren wieder]]></de>
+    </description>
 
     <iconFilename>icon_ExtendedVehicleMaintenance.dds</iconFilename>
     <multiplayer supported="true"/>
@@ -39,22 +65,17 @@ https://github.com/SimuTools/FS25_ExtendedVehicleMaintenance]]></de>
     <actions>
         <action name="EVM_OPEN_SERVICE" category="PLAYER"/>
         <action name="EVM_CHARGE_BATTERY" category="PLAYER"/>
-        <action name="EVM_QUICK_FIX" category="PLAYER"/>
-        <action name="EVM_LIMP_HOME" category="PLAYER"/>
+        <action name="EVM_QUICK_FIX" category="VEHICLE"/>
+        <action name="EVM_LIMP_HOME" category="VEHICLE"/>
+        <action name="EVM_HUD_EDIT" category="VEHICLE"/>
     </actions>
 
     <inputBinding>
         <actionBinding action="EVM_OPEN_SERVICE">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_m"/>
         </actionBinding>
-        <actionBinding action="EVM_OPEN_SERVICE">
-            <binding device="GAMEPAD" input="BUTTON_X"/>
-        </actionBinding>
         <actionBinding action="EVM_CHARGE_BATTERY">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_b"/>
-        </actionBinding>
-        <actionBinding action="EVM_CHARGE_BATTERY">
-            <binding device="GAMEPAD" input="BUTTON_Y"/>
         </actionBinding>
         <actionBinding action="EVM_QUICK_FIX">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_r"/>
@@ -62,96 +83,90 @@ https://github.com/SimuTools/FS25_ExtendedVehicleMaintenance]]></de>
         <actionBinding action="EVM_LIMP_HOME">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_l"/>
         </actionBinding>
+        <actionBinding action="EVM_HUD_EDIT">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_lshift KEY_m"/>
+        </actionBinding>
     </inputBinding>
 
     <extraSourceFiles>
-        <sourceFile filename="scripts/ExtendedVehicleMaintenance.lua"/>
+        <sourceFile filename="scripts/EVM.lua"/>
+        <sourceFile filename="scripts/EVMEvents.lua"/>
+        <sourceFile filename="scripts/EVMServiceDialog.lua"/>
     </extraSourceFiles>
 
+    <specializations>
+        <specialization name="extendedVehicleMaintenance" className="EVMSpec" filename="scripts/EVMSpec.lua"/>
+    </specializations>
+
     <l10n>
-        <text name="input_EVM_OPEN_SERVICE"><en>Service menu</en><de>Service-Menü</de></text>
+        <text name="input_EVM_OPEN_SERVICE"><en>Service menu</en><de>Servicemenü</de></text>
         <text name="input_EVM_CHARGE_BATTERY"><en>Charge battery</en><de>Batterie laden</de></text>
         <text name="input_EVM_QUICK_FIX"><en>Quick fix</en><de>Vor-Ort-Reparatur</de></text>
-        <text name="input_EVM_LIMP_HOME"><en>Continue with limp mode</en><de>Mit Notlauf weiterfahren</de></text>
-        <text name="action_evm_quickFixOffer"><en>Quick fix: %s (€%d, %d sec)</en><de>Vor-Ort: %s (€%d, %d Sek)</de></text>
-        <text name="action_evm_limpHomeOffer"><en>Continue (reduced effects, %d min)</en><de>Weiterfahren (reduziert, %d Min)</de></text>
-        <text name="info_evm_quickFixDone"><en>Quick fix applied</en><de>Vor-Ort-Reparatur abgeschlossen</de></text>
-        <text name="info_evm_limpHomeDone"><en>Limp home enabled - reduced effects</en><de>Notlauf aktiv - reduzierte Wirkung</de></text>
-        <text name="warning_evmCriticalNoSelfRepair"><en>Critical failure - workshop or technician required</en><de>Schwere Panne: Werkstatt oder Techniker erforderlich</de></text>
-        <text name="hud_severity_minor"><en>Minor</en><de>Leicht</de></text>
-        <text name="hud_severity_major"><en>Major</en><de>Schwer</de></text>
-        <text name="hud_severity_critical"><en>Critical</en><de>Kritisch</de></text>
-        <text name="action_evm_chargeBattery"><en>Charge battery (%s, %s, %d min)</en><de>Batterie laden (%s, %s, %d Min)</de></text>
-        <text name="action_evm_chargeBatteryStarted"><en>Battery charging on %s for %d minutes</en><de>Batterie wird auf %s für %d Minuten geladen</de></text>
-        <text name="action_evm_chargeBatteryNotNeeded"><en>Battery already full on %s</en><de>Batterie auf %s ist bereits voll</de></text>
-        <text name="action_evm_openMenu"><en>%s service options</en><de>%s Serviceoptionen</de></text>
-        <text name="action_evm_noTargets"><en>No vehicle nearby</en><de>Kein Fahrzeug in der Nähe</de></text>
-        <text name="action_evm_notInWorkshop"><en>Go near a vehicle</en><de>Gehe an ein Fahrzeug</de></text>
-        <text name="action_evm_serviceRunning"><en>Maintenance running: %d h %d min</en><de>Wartung läuft: %d h %d min</de></text>
-        <text name="action_evm_workshopBusy"><en>Maintenance already running</en><de>Wartung läuft bereits</de></text>
-        <text name="help_evmInServiceCountdownLong"><en>%s in maintenance: %d h %02d min remaining</en><de>%s in Wartung: noch %d Std. %02d Min.</de></text>
-        <text name="help_evmInServiceCountdownShort"><en>%s in maintenance: %d min remaining</en><de>%s in Wartung: noch %d Min.</de></text>
-
-        <text name="info_evm_serviceLabel"><en>Maintenance</en><de>Wartung</de></text>
-        <text name="info_evm_serviceRunning"><en>%d h %d min remaining</en><de>Noch %d h %d min</de></text>
-        <text name="info_evm_remaining"><en>%1.1f h / %1.1f d remaining</en><de>Noch %1.1f h / %1.1f T</de></text>
-
-        <text name="warning_evmInService"><en>Vehicle is in maintenance</en><de>Fahrzeug ist in Wartung</de></text>
-        <text name="warning_evmInServiceCountdown"><en>Maintenance running: %d h %d min</en><de>Wartung läuft: %d h %d min</de></text>
-        <text name="warning_evmDue"><en>Maintenance required!</en><de>Wartung erforderlich!</de></text>
-        <text name="warning_evmSoon"><en>Maintenance soon: %1.1f h / %1.1f d</en><de>Wartung bald: %1.1f h / %1.1f T</de></text>
-        <text name="warning_evmWorkshopReady"><en>Service available: press Ctrl + M</en><de>Service verfügbar: Drücke Strg + M</de></text>
-        <text name="warning_evmEnterStatus"><en>Next service in %1.1f h / %1.1f d</en><de>Nächster Service in %1.1f h / %1.1f T</de></text>
-        <text name="warning_evmFailureEngine"><en>Engine failure</en><de>Motorpanne</de></text>
-        <text name="warning_evmFailureFlatTire"><en>Flat tire</en><de>Reifenpanne</de></text>
-        <text name="warning_evmFailureRpmLimit"><en>Engine limp mode</en><de>Motor im Notlauf</de></text>
-        <text name="warning_evmFailureHydraulic"><en>Hydraulic leak – implement losing pressure!</en><de>Hydraulikleck: Gerät verliert Druck!</de></text>
-        <text name="warning_evmFailureBrake"><en>Brake fault – reduced braking!</en><de>Bremsdefekt: Bremswirkung reduziert!</de></text>
-        <text name="warning_evmHydraulicLeak"><en>Hydraulic leak – implement losing pressure!</en><de>Hydraulikleck: Gerät verliert Druck!</de></text>
-        <text name="warning_evmBrakeFault"><en>Brake fault – reduced braking!</en><de>Bremsdefekt: Bremswirkung reduziert!</de></text>
-        <text name="warning_evmFailureBattery"><en>Dead battery – engine won't start!</en><de>Batterie leer: Motor startet nicht!</de></text>
-        <text name="hud_lamp_battery"><en>Battery</en><de>Batterie</de></text>
-        <!-- HUD -->
-        <text name="hud_operatingH"><en>Op. Hours</en><de>Betrieb</de></text>
-        <text name="hud_inService"><en>Service</en><de>Wartung</de></text>
-        <text name="hud_serviceDue"><en>⚠ Service due!</en><de>⚠ Wartung fällig!</de></text>
-        <text name="hud_serviceSoon"><en>Service soon</en><de>Wartung bald</de></text>
-        <text name="hud_nextService"><en>Next service</en><de>Nächster Service</de></text>
-        <text name="hud_lamp_engine"><en>Engine</en><de>Motor</de></text>
-        <text name="hud_lamp_tire"><en>Tire</en><de>Reifen</de></text>
-        <text name="hud_lamp_rpm"><en>Limp</en><de>Notlauf</de></text>
-        <text name="hud_lamp_hydraulic"><en>Hydraulics</en><de>Hydraulik</de></text>
-        <text name="hud_lamp_brake"><en>Brakes</en><de>Bremse</de></text>
-        <text name="hud_lamp_service"><en>Service!</en><de>Wartung!</de></text>
-        <text name="hud_lamp_soon"><en>Soon</en><de>Bald</de></text>
-        <text name="warning_evmCollision"><en>Collision! +%d%% damage</en><de>Kollision! +%d%% Schaden</de></text>
-        <text name="warning_evmRpmLimited"><en>Limp mode: RPM limited to max. %d rpm</en><de>Notlauf: Drehzahl auf max. %d U/min begrenzt</de></text>
-        <text name="info_evm_failureLabel"><en>Failure</en><de>Defekt</de></text>
+        <text name="input_EVM_LIMP_HOME"><en>Continue in limp mode</en><de>Im Notlauf weiterfahren</de></text>
+        <text name="input_EVM_HUD_EDIT"><en>Move HUD</en><de>HUD verschieben</de></text>
 
         <text name="ui_evm_title"><en>Service</en><de>Service</de></text>
         <text name="ui_evm_vehicle"><en>Vehicle</en><de>Fahrzeug</de></text>
         <text name="ui_evm_damage"><en>Damage</en><de>Schaden</de></text>
-        <text name="ui_evm_remaining"><en>Remaining</en><de>Verbleibend</de></text>
-        <text name="ui_evm_add"><en>Added by service</en><de>Durch Wartung</de></text>
         <text name="ui_evm_cost"><en>Cost</en><de>Kosten</de></text>
         <text name="ui_evm_duration"><en>Duration</en><de>Dauer</de></text>
-
         <text name="ui_evm_option"><en>Option</en><de>Option</de></text>
-        <text name="ui_evm_targets"><en>Option</en><de>Option</de></text>
-        <text name="ui_evm_select"><en>Select option</en><de>Option wählen</de></text>
-        <text name="ui_evm_noTargets"><en>No vehicle nearby</en><de>Kein Fahrzeug in der Nähe</de></text>
 
-        <text name="fa_bid_title"><en>Service</en><de>Service</de></text>
-        <text name="ui_evm_mode_workshop"><en>Send to workshop</en><de>Zur Werkstatt schicken</de></text>
-        <text name="ui_evm_mode_technician"><en>Call technician</en><de>Techniker rufen</de></text>
-        <text name="ui_evm_sendWorkshop"><en>Send to workshop</en><de>Zur Werkstatt</de></text>
-        <text name="ui_evm_callTechnician"><en>Call technician</en><de>Techniker schicken</de></text>
-        <text name="ui_evm_selfRepair"><en>Repair yourself</en><de>Selbst reparieren</de></text>
-        <text name="warning_evmServiceFinished"><en>%s was serviced and repaired</en><de>%s wurde gewartet und repariert</de></text>
-        <text name="help_evmInServiceCountdownSeconds"><en>%s in maintenance: %d sec remaining</en><de>%s in Wartung: noch %d Sek.</de></text>
+        <text name="evm_ui_title"><en>Service</en><de>Service</de></text>
+        <text name="evm_ui_mode_workshop"><en>Workshop</en><de>Werkstatt</de></text>
+        <text name="evm_ui_mode_technician"><en>Call technician</en><de>Techniker rufen</de></text>
+        <text name="evm_ui_mode_self"><en>Repair yourself</en><de>Selbst reparieren</de></text>
+
+        <text name="evm_action_openMenu"><en>%s: service options</en><de>%s: Serviceoptionen</de></text>
+        <text name="evm_action_serviceRunning"><en>Service running: %d h %02d min</en><de>Service läuft: %d Std. %02d Min.</de></text>
+        <text name="evm_action_charge"><en>Charge battery (%s, %d min)</en><de>Batterie laden (%s, %d Min.)</de></text>
+        <text name="evm_action_charging"><en>Battery charging: %d min</en><de>Batterie lädt: %d Min.</de></text>
+        <text name="evm_action_quickFix"><en>Quick fix: %s (%s)</en><de>Vor-Ort: %s (%s)</de></text>
+        <text name="evm_action_limpHome"><en>Continue in limp mode (%d min)</en><de>Im Notlauf weiterfahren (%d Min.)</de></text>
+
+        <text name="evm_fix_flatTire"><en>Patch tire</en><de>Reifen flicken</de></text>
+        <text name="evm_fix_hydraulicLeak"><en>Seal hydraulics</en><de>Hydraulik abdichten</de></text>
+        <text name="evm_fix_brakeFault"><en>Adjust brakes</en><de>Bremse nachstellen</de></text>
+        <text name="evm_fix_rpmLimit"><en>Reset limp mode</en><de>Notlauf zurücksetzen</de></text>
+
+        <text name="evm_failure_engine"><en>Engine failure</en><de>Motorpanne</de></text>
+        <text name="evm_failure_flatTire"><en>Flat tire</en><de>Reifenpanne</de></text>
+        <text name="evm_failure_rpmLimit"><en>Engine limp mode</en><de>Motor im Notlauf</de></text>
+        <text name="evm_failure_hydraulicLeak"><en>Hydraulic leak</en><de>Hydraulikleck</de></text>
+        <text name="evm_failure_brakeFault"><en>Brake fault</en><de>Bremsdefekt</de></text>
+        <text name="evm_failure_battery"><en>Dead battery</en><de>Batterie leer</de></text>
+
+        <text name="evm_msg_serviceStarted"><en>Service started: %d h %02d min</en><de>Service gestartet: %d Std. %02d Min.</de></text>
+        <text name="evm_msg_alreadyInService"><en>Vehicle is already in service</en><de>Fahrzeug ist bereits im Service</de></text>
+        <text name="evm_msg_vehicleInUse"><en>Vehicle is in use</en><de>Fahrzeug wird gerade benutzt</de></text>
+        <text name="evm_msg_nothingToDo"><en>No service needed</en><de>Kein Service nötig</de></text>
+        <text name="evm_msg_criticalNoSelf"><en>Critical fault: workshop or technician required</en><de>Schwerer Defekt: Werkstatt oder Techniker nötig</de></text>
+        <text name="evm_msg_noMoney"><en>Not enough money</en><de>Nicht genug Geld</de></text>
+        <text name="evm_msg_quickFixDone"><en>Quick fix done</en><de>Vor-Ort-Reparatur erledigt</de></text>
+        <text name="evm_msg_limpHomeDone"><en>Limp mode active: reduced effects</en><de>Notlauf aktiv: reduzierte Auswirkungen</de></text>
+        <text name="evm_msg_batteryFull"><en>Battery is already full</en><de>Batterie ist bereits voll</de></text>
+        <text name="evm_msg_chargeStarted"><en>Battery charging for %d min</en><de>Batterie wird %d Min. geladen</de></text>
+        <text name="evm_msg_due"><en>Service required!</en><de>Service erforderlich!</de></text>
+        <text name="evm_msg_soon"><en>Service soon: %1.1f h left</en><de>Service bald: noch %1.1f Std.</de></text>
+
+        <text name="evm_info_service"><en>Service</en><de>Service</de></text>
+        <text name="evm_info_serviceRunning"><en>Running: %d h %02d min</en><de>Läuft: %d Std. %02d Min.</de></text>
+        <text name="evm_info_remaining"><en>in %1.1f h</en><de>in %1.1f Std.</de></text>
+        <text name="evm_info_failure"><en>Fault</en><de>Defekt</de></text>
+        <text name="evm_info_lockedCountdown"><en>%s is in service: %d h %02d min left</en><de>%s ist im Service: noch %d Std. %02d Min.</de></text>
+
+        <text name="evm_hud_label_battery"><en>BATTERY</en><de>BATTERIE</de></text>
+        <text name="evm_hud_label_service"><en>SERVICE</en><de>SERVICE</de></text>
+        <text name="evm_hud_label_engine"><en>ENGINE</en><de>MOTOR</de></text>
+        <text name="evm_hud_due"><en>Due</en><de>Fällig</de></text>
+        <text name="evm_hudFailure_engine"><en>Fault</en><de>Panne</de></text>
+        <text name="evm_hudFailure_flatTire"><en>Tire</en><de>Reifen</de></text>
+        <text name="evm_hudFailure_rpmLimit"><en>Limp</en><de>Notlauf</de></text>
+        <text name="evm_hudFailure_hydraulicLeak"><en>Hydr.</en><de>Hydr.</de></text>
+        <text name="evm_hudFailure_brakeFault"><en>Brakes</en><de>Bremse</de></text>
+        <text name="evm_hud_editHint"><en>Drag: move | Mouse wheel: size | Middle click: reset | Right click: done</en><de>Ziehen: verschieben | Mausrad: Größe | Mittelklick: zurücksetzen | Rechtsklick: fertig</de></text>
+
+        <text name="evm_warning_inService"><en>Vehicle is in service</en><de>Fahrzeug ist im Service</de></text>
+        <text name="evm_warning_useService"><en>Repairs are done through the service menu (CTRL + M next to the vehicle)</en><de>Reparaturen laufen über das Servicemenü (STRG + M neben dem Fahrzeug)</de></text>
     </l10n>
-
-    <specializations>
-        <specialization name="extendedVehicleMaintenance" className="ExtendedVehicleMaintenance" filename="scripts/ExtendedVehicleMaintenance.lua"/>
-    </specializations>
 </modDesc>
